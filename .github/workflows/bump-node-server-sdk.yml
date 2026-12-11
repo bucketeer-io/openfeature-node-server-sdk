@@ -52,6 +52,30 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # The Node SDK publish workflow dispatches this right after `npm publish`,
+      # before the registry metadata lists the new version. Package managers
+      # read the abbreviated document, which is cached separately from the full
+      # one, so both are checked against the registry yarn installs from.
+      - name: Wait for the version to be available on npm
+        if: steps.check.outputs.skip != 'true'
+        timeout-minutes: 12
+        env:
+          VERSION: ${{ steps.ctx.outputs.version }}
+        run: |
+          REGISTRY="$(yarn config get registry)"
+          URL="${REGISTRY%/}/@bucketeer%2fnode-server-sdk"
+          for attempt in $(seq 1 30); do
+            if curl -fsSL --max-time 30 -H 'Accept: application/vnd.npm.install-v1+json' "$URL" | jq -e --arg v "$VERSION" '.versions[$v]' > /dev/null \
+              && curl -fsSL --max-time 30 "$URL" | jq -e --arg v "$VERSION" '.versions[$v]' > /dev/null; then
+              echo "@bucketeer/node-server-sdk@${VERSION} is available on ${REGISTRY}."
+              exit 0
+            fi
+            echo "Attempt ${attempt}/30: @bucketeer/node-server-sdk@${VERSION} not available yet, retrying in 20s..."
+            sleep 20
+          done
+          echo "@bucketeer/node-server-sdk@${VERSION} did not become available on ${REGISTRY} within 10 minutes." >&2
+          exit 1
+
       - name: Bump package.json and update lockfile
         if: steps.check.outputs.skip != 'true'
         env:
