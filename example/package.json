@@ -21,6 +21,7 @@
     "typescript": "^5.5.4"
   },
   "resolutions": {
-    "**/express/body-parser": "1.20.9"
+    "**/express/body-parser": "1.20.9",
+    "**/express/proxy-addr": "2.0.8"
   }
 }
