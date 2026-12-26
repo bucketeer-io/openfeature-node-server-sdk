@@ -1,6 +1,15 @@
 # Changelog
 
 
+## [0.0.5](https://github.com/bucketeer-io/openfeature-node-server-sdk/compare/v0.0.4...v0.0.5) (2026-12-26)
+
+
+### Build System
+
+* **deps:** bump body-parser from 1.20.3 to 1.20.9 in /example ([#31](https://github.com/bucketeer-io/openfeature-node-server-sdk/issues/31)) ([47a9d9b](https://github.com/bucketeer-io/openfeature-node-server-sdk/commit/47a9d9b54895b3d9cbf5ea36133b07b46670a24f))
+* **deps:** bump path-to-regexp from 0.1.12 to 0.1.13 in /example ([#32](https://github.com/bucketeer-io/openfeature-node-server-sdk/issues/32)) ([436c0c2](https://github.com/bucketeer-io/openfeature-node-server-sdk/commit/436c0c27baf6aa4f6a4ec7caea17e3109bdf95c9))
+* **deps:** bump proxy-addr from 2.0.7 to 2.0.8 in /example ([#33](https://github.com/bucketeer-io/openfeature-node-server-sdk/issues/33)) ([6265397](https://github.com/bucketeer-io/openfeature-node-server-sdk/commit/62653975fb8bb6c336f71e85a02f9f4ecdc07b74))
+
 ## [0.0.4](https://github.com/bucketeer-io/openfeature-node-server-sdk/compare/v0.0.3...v0.0.4) (2026-11-25)
 
 
