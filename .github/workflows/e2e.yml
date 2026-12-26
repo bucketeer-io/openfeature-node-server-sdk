@@ -10,12 +10,9 @@ on:
         required: true
       E2E_SERVER_ROLE_TOKEN:
         required: true
-      NPM_TOKEN:
-        required: true
 
 env:
   NODE_VERSION: 20
-  NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
 jobs:
   e2e:
